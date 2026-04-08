@@ -29,6 +29,51 @@ namespace _01
             }
         }
 
-        public bool Sviti { get => false; }
+        public bool Sviti { get; private set; } = false;
+
+        public Žárovka(int p)
+        {
+            Prikon = p;
+        }
+
+        public void Rozsvit()
+        {
+            if (!Sviti)
+            {
+                Sviti = true;
+                okamzikRozsviceni = DateTime.Now;
+            }
+        }
+
+        public void Zhasni()
+        {
+            if (Sviti)
+            {
+                Sviti = false;
+                dobaSviceni += DateTime.Now - okamzikRozsviceni;
+            }
+        }
+
+        public TimeSpan KolikNasviceno()
+        {
+            if (Sviti)
+            {
+                return dobaSviceni + (DateTime.Now - okamzikRozsviceni);
+            }
+            return dobaSviceni;
+        }
+
+        public double CelkovaEnergie()
+        {
+            return Prikon * KolikNasviceno().TotalSeconds;
+        }
+
+        public override string ToString()
+        {
+            string stav = Sviti ? "sviti" : "nesviti";
+            return $"Zarovka: {stav}, prikon: {Prikon}, " +
+                $"nasviceno: {KolikNasviceno().TotalSeconds:F2} s, " +
+                $"celkova energie: {CelkovaEnergie():F2} Ws";
+        }
     }
 }
