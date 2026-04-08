@@ -16,5 +16,27 @@ namespace _01
         {
             InitializeComponent();
         }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+        }
+        Žárovka zarovka = new Žárovka(60);
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+            MessageBox.Show(zarovka.ToString());
+
+            zarovka.Rozsvit();
+            MessageBox.Show(zarovka.ToString());
+
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+
+            zarovka.Zhasni();
+            MessageBox.Show(zarovka.ToString());
+        }
     }
 }
