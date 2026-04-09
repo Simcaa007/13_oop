@@ -17,11 +17,23 @@ namespace _03
             InitializeComponent();
         }
 
+        Stroj_Času s;
+
         private void button1_Click(object sender, EventArgs e)
         {
-            Stroj_Času s = new Stroj_Času("5aZ§§6nA");
-
             MessageBox.Show(s.ToString());
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            DateTime presun = dateTimePicker1.Value;
+
+            s.Cestuj(presun);
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            s = new Stroj_Času("5aZ§§6nA");
         }
     }
 }

@@ -37,17 +37,28 @@ namespace _03
             }
         }
 
-        public Stroj_Času(string k, DateTime vyskyt)
+        public Stroj_Času(string k)
         {
             KodStroje = k;
-            this.posledniVyskyt = vyskyt;
+            this.posledniVyskyt = DateTime.Now;
         }
 
-
+        public void Cestuj(DateTime presun)
+        {
+            posledniVyskyt = presun;
+            TimeSpan vypocet = DateTime.Now - posledniVyskyt;
+            int dny = vypocet.Days;
+            if (dny < 0)
+            {
+                dny = dny * (-1);
+            }
+            pocetDnu += dny;
+        }
 
         public override string ToString()
         {
-            return $"kod je {KodStroje}";
+            return $"kod je {KodStroje}\n" +
+                $"procestovane dny: {pocetDnu}";
         }
     }
 }
