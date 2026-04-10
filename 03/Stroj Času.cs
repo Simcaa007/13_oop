@@ -55,10 +55,22 @@ namespace _03
             pocetDnu += dny;
         }
 
+        public bool ProvedServis()
+        {
+            if (pocetDnu > 10000)
+            {
+                pocetDnu = 0;
+                return true;
+            }
+            else return false;
+        }
+
         public override string ToString()
         {
             return $"kod je {KodStroje}\n" +
-                $"procestovane dny: {pocetDnu}";
+                $"procestovane dny: {pocetDnu}\n" +
+                $"posledni vyskyt {posledniVyskyt}\n" +
+                $"{(ProvedServis() ? "Servis byl proveden" : "Servis byl odlozen")}";
         }
     }
 }

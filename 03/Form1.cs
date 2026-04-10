@@ -28,6 +28,7 @@ namespace _03
         {
             DateTime presun = dateTimePicker1.Value;
 
+            s.ProvedServis();
             s.Cestuj(presun);
         }
 
